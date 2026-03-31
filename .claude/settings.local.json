@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(curl -fsSL https://get.pnpm.io/install.sh)",
+      "Bash(sh -)",
+      "Bash(~/.local/bin/pnpm --filter @everycat/shared typecheck)",
+      "Bash(~/.local/bin/pnpm --filter @everycat/server typecheck)",
+      "Bash(~/.local/bin/pnpm --filter @everycat/shared lint)",
+      "Bash(~/ .local/bin/pnpm --filter @everycat/server lint)",
+      "Bash(PNPM=~/.local/bin/pnpm)",
+      "Bash($PNPM --filter @everycat/shared lint)",
+      "Bash($PNPM --filter @everycat/server lint)"
+    ]
+  }
+}
