@@ -10,7 +10,13 @@
       "Bash(~/ .local/bin/pnpm --filter @everycat/server lint)",
       "Bash(PNPM=~/.local/bin/pnpm)",
       "Bash($PNPM --filter @everycat/shared lint)",
-      "Bash($PNPM --filter @everycat/server lint)"
+      "Bash($PNPM --filter @everycat/server lint)",
+      "Bash(python3:*)",
+      "Bash(npx prisma:*)",
+      "Bash(ls /home/ksj/jun/everyCat/packages/server/.env*)",
+      "Bash(~/.local/bin/pnpm typecheck:*)",
+      "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" pnpm typecheck)",
+      "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" npx tsc --noEmit 2>&1)"
     ]
   }
 }

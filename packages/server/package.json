@@ -25,6 +25,9 @@
     "redis": "^4.7.0",
     "socket.io": "^4.7.5"
   },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/cors": "^2.8.17",

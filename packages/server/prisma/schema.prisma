@@ -1,0 +1,220 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ──────────────────────────────────────────
+// Enums
+// ──────────────────────────────────────────
+
+enum CatBreed {
+  KOREAN_SHORT_HAIR
+  MUNCHKIN
+  RUSSIAN_BLUE
+  SCOTTISH_FOLD
+  PERSIAN
+}
+
+enum Personality {
+  ACTIVE
+  LAZY
+  PLAYFUL
+  CALM
+  CURIOUS
+}
+
+enum CatPattern {
+  SOLID
+  STRIPED
+  SPOTTED
+  BICOLOR
+}
+
+enum ItemType {
+  FOOD
+  TOY
+  FURNITURE
+  SPECIAL
+}
+
+enum AchievementType {
+  FIRST_ADOPTION
+  FIRST_FEED
+  FIRST_PLAY
+  FIRST_CLEAN
+  REACH_LEVEL_5
+  REACH_LEVEL_10
+  REACH_LEVEL_20
+  REACH_LEVEL_50
+  COLLECT_10_ITEMS
+  COLLECT_30_ITEMS
+  BUY_FIRST_FURNITURE
+  DECORATE_ROOM
+  COMPLETE_10_MISSIONS
+  COMPLETE_50_MISSIONS
+  LOGIN_7_DAYS
+  LOGIN_30_DAYS
+  MAX_HAPPINESS
+  MAX_HEALTH
+  EARN_1000_COINS
+  EARN_10000_COINS
+}
+
+enum MissionType {
+  FEED
+  PLAY
+  CLEAN
+  LOGIN
+  SHOP_BUY
+  PET
+}
+
+// ──────────────────────────────────────────
+// Models
+// ──────────────────────────────────────────
+
+model User {
+  id          String   @id @default(uuid())
+  email       String   @unique
+  password    String?
+  nickname    String   @unique
+  avatar      String?
+  coins       Int      @default(0)
+  level       Int      @default(1)
+  createdAt   DateTime @default(now())
+  lastLoginAt DateTime @default(now())
+
+  cats          Cat[]
+  room          Room?
+  inventory     InventoryItem[]
+  achievements  UserAchievement[]
+  dailyMissions DailyMission[]
+
+  @@map("users")
+}
+
+model Cat {
+  id          String      @id @default(uuid())
+  userId      String
+  name        String
+  breed       CatBreed
+  personality Personality
+
+  // Appearance
+  furColor String
+  eyeColor String
+  pattern  CatPattern
+
+  // Stats (0~100)
+  hunger      Int @default(50)
+  happiness   Int @default(50)
+  cleanliness Int @default(50)
+  health      Int @default(100)
+  fatigue     Int @default(0)
+
+  level Int @default(1)
+  exp   Int @default(0)
+
+  birthDate     DateTime @default(now())
+  lastUpdatedAt DateTime @default(now()) @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("cats")
+}
+
+model Room {
+  id     String @id @default(uuid())
+  userId String @unique
+  theme  String @default("default")
+
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  furniture RoomFurniture[]
+
+  @@map("rooms")
+}
+
+model RoomFurniture {
+  id     String @id @default(uuid())
+  roomId String
+  itemId String
+
+  positionX Float @default(0)
+  positionY Float @default(0)
+  positionZ Float @default(0)
+  rotation  Float @default(0)
+
+  room Room @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id])
+
+  @@index([roomId])
+  @@map("room_furniture")
+}
+
+model Item {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  type        ItemType
+  price       Int
+  description String
+  icon        String?
+
+  // 효과 수치 (nullable — 가구 등은 효과 없음)
+  effectHunger      Int?
+  effectHappiness   Int?
+  effectCleanliness Int?
+  effectHealth      Int?
+  effectFatigue     Int?
+
+  inventoryItems InventoryItem[]
+  roomFurniture  RoomFurniture[]
+
+  @@map("items")
+}
+
+model InventoryItem {
+  id       String @id @default(uuid())
+  userId   String
+  itemId   String
+  quantity Int    @default(1)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item Item @relation(fields: [itemId], references: [id])
+
+  @@unique([userId, itemId])
+  @@map("inventory_items")
+}
+
+model UserAchievement {
+  id              String          @id @default(uuid())
+  userId          String
+  achievementType AchievementType
+  unlockedAt      DateTime        @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, achievementType])
+  @@map("user_achievements")
+}
+
+model DailyMission {
+  id          String      @id @default(uuid())
+  userId      String
+  date        DateTime    @db.Date
+  type        MissionType
+  target      Int
+  progress    Int         @default(0)
+  completed   Boolean     @default(false)
+  rewardCoins Int         @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date, type])
+  @@index([userId, date])
+  @@map("daily_missions")
+}
