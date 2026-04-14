@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import { createServer } from 'http';
 import { Server as SocketIO } from 'socket.io';
+import authRouter from './auth/auth.router';
 
 const app = express();
 const httpServer = createServer(app);
@@ -21,8 +22,8 @@ app.get('/health', (_req, res) => {
   res.json({ success: true, data: { status: 'ok', timestamp: new Date().toISOString() } });
 });
 
-// Routes (추가 예정)
-// app.use('/api/auth', authRouter);
+// Routes
+app.use('/api/auth', authRouter);
 // app.use('/api/cats', catRouter);
 // app.use('/api/game', gameRouter);
 

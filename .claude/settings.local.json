@@ -16,7 +16,17 @@
       "Bash(ls /home/ksj/jun/everyCat/packages/server/.env*)",
       "Bash(~/.local/bin/pnpm typecheck:*)",
       "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" pnpm typecheck)",
-      "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" npx tsc --noEmit 2>&1)"
+      "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" npx tsc --noEmit 2>&1)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git remote:*)",
+      "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" pnpm --filter @everycat/shared typecheck 2>&1)",
+      "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" npx prisma generate)",
+      "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" pnpm --filter @everycat/shared typecheck)",
+      "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" pnpm --filter @everycat/server typecheck)",
+      "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" npx prisma migrate deploy)",
+      "Bash(PATH=\"$HOME/.local/share/pnpm:$HOME/.local/bin:$PATH\" npx tsx src/index.ts 2>&1)",
+      "Bash(git add:*)"
     ]
   }
 }
